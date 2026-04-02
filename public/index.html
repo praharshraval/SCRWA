@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in — Aetherio Enroll</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header container">
+      <a href="/index.html" class="brand-link" aria-label="Aetherio Enroll home">
+        <span class="brand-mark">Aetherio</span>
+        <span class="brand-sub">Enroll</span>
+      </a>
+    </header>
+
+    <main class="landing container">
+      <div class="panel">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab" id="tab-login" role="tab" aria-selected="true" aria-controls="panel-login">
+            Log in
+          </button>
+          <button type="button" class="tab" id="tab-register" role="tab" aria-selected="false" aria-controls="panel-register">
+            Register
+          </button>
+        </div>
+        <div id="alert-global" class="alert alert-error" role="alert"></div>
+
+        <div id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+          <form id="form-login" class="form-grid" novalidate>
+            <div class="field">
+              <label for="login-email">Email</label>
+              <input id="login-email" name="email" type="email" autocomplete="email" required />
+              <div class="field-error" aria-live="polite"></div>
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+              <div class="field-error" aria-live="polite"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Log in</button>
+          </form>
+        </div>
+
+        <div id="panel-register" class="hidden" role="tabpanel" aria-labelledby="tab-register">
+          <form id="form-register" class="form-grid" novalidate>
+            <div class="field">
+              <label for="reg-name">Full name</label>
+              <input id="reg-name" name="fullName" type="text" autocomplete="name" required />
+              <div class="field-error" aria-live="polite"></div>
+            </div>
+            <div class="field">
+              <label for="reg-email">Email</label>
+              <input id="reg-email" name="email" type="email" autocomplete="email" required />
+              <div class="field-error" aria-live="polite"></div>
+            </div>
+            <div class="field">
+              <label for="reg-password">Password (min 8 characters)</label>
+              <input id="reg-password" name="password" type="password" autocomplete="new-password" required />
+              <div class="field-error" aria-live="polite"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Create account</button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/validation.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/index.js"></script>
+  </body>
+</html>

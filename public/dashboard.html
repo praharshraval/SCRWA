@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — Aetherio Enroll</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header container">
+      <a href="/dashboard.html" class="brand-link" aria-label="Aetherio Enroll dashboard home">
+        <span class="brand-mark">Aetherio</span>
+        <span class="brand-sub">Enroll</span>
+      </a>
+      <div class="header-actions">
+        <span id="user-pill" class="user-pill"></span>
+        <button type="button" id="btn-logout" class="btn btn-ghost">Log out</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="alert-global" class="alert alert-error" role="alert"></div>
+
+      <section class="panel">
+        <h2>My enrollments</h2>
+        <div class="table-wrap">
+          <table id="table-enrollments">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Title</th>
+                <th>Enrolled</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="enrollments-empty" class="hidden lead" style="margin-bottom: 0">You are not enrolled in any courses yet.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Available courses</h2>
+        <p class="lead">Browse the schedule and claim a seat while capacity lasts.</p>
+        <div class="table-wrap">
+          <table id="table-courses">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Title</th>
+                <th>Instructor</th>
+                <th>Term</th>
+                <th>Seats</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="admin-panel" class="panel hidden">
+        <h2>Admin — course catalog</h2>
+        <form id="form-course" class="form-grid" style="max-width: 520px" novalidate>
+          <input type="hidden" id="course-edit-id" value="" />
+          <div class="field">
+            <label for="course-code">Code</label>
+            <input id="course-code" name="code" required />
+            <div class="field-error" aria-live="polite"></div>
+          </div>
+          <div class="field">
+            <label for="course-title">Title</label>
+            <input id="course-title" name="title" required />
+            <div class="field-error" aria-live="polite"></div>
+          </div>
+          <div class="field">
+            <label for="course-instructor">Instructor</label>
+            <input id="course-instructor" name="instructor" required />
+            <div class="field-error" aria-live="polite"></div>
+          </div>
+          <div class="field">
+            <label for="course-capacity">Capacity</label>
+            <input id="course-capacity" name="capacity" type="number" min="1" required />
+            <div class="field-error" aria-live="polite"></div>
+          </div>
+          <div class="field">
+            <label for="course-term">Term</label>
+            <input id="course-term" name="term" />
+            <div class="field-error" aria-live="polite"></div>
+          </div>
+          <div class="field">
+            <label for="course-desc">Description</label>
+            <textarea id="course-desc" name="description" rows="3"></textarea>
+            <div class="field-error" aria-live="polite"></div>
+          </div>
+          <div class="stack">
+            <button type="submit" class="btn btn-primary" id="course-submit">Add course</button>
+            <button type="button" class="btn btn-ghost hidden" id="course-cancel-edit">Cancel edit</button>
+          </div>
+        </form>
+        <p class="lead" style="margin-bottom: 0; font-size: 0.85rem">Changes sync instantly to students via the API.</p>
+      </section>
+    </main>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/validation.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/dashboard.js"></script>
+  </body>
+</html>
